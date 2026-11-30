@@ -18,15 +18,15 @@
     2:  { label: 'Évaluation du profil',          counter: '1/3', pct: 33.33, back: null },
     3:  { label: 'Évaluation du profil',          counter: '2/3', pct: 66.67, back: '2' },
     4:  { label: 'Évaluation du profil',          counter: '3/3', pct: 100,   back: '3' },
-    6:  { label: 'Vérification des ingrédients',  counter: '1/4', pct: 25,    back: '5' },
-    7:  { label: 'Vérification des ingrédients',  counter: '2/4', pct: 50,    back: '6' },
-    8:  { label: 'Vérification des ingrédients',  counter: '3/4', pct: 75,    back: '7' },
-    9:  { label: 'Vérification des ingrédients',  counter: '4/4', pct: 100,   back: '8' },
-    13: { label: 'Calibration de la dose',        counter: '1/5', pct: 20,    back: null },
-    14: { label: 'Calibration de la dose',        counter: '2/5', pct: 40,    back: '13' },
-    15: { label: 'Calibration de la dose',        counter: '3/5', pct: 60,    back: '14' },
-    16: { label: 'Calibration de la dose',        counter: '4/5', pct: 80,    back: '15' },
-    17: { label: 'Calibration de la dose',        counter: '5/5', pct: 100,   back: '16' }
+    6:  { label: 'Vos habitudes'           ,  counter: '1/4', pct: 25,    back: '5' },
+    7:  { label: 'Vos habitudes'           ,  counter: '2/4', pct: 50,    back: '6' },
+    8:  { label: 'Vos habitudes'           ,  counter: '3/4', pct: 75,    back: '7' },
+    9:  { label: 'Vos habitudes'           ,  counter: '4/4', pct: 100,   back: '8' },
+    13: { label: 'Votre routine'         ,        counter: '1/5', pct: 20,    back: null },
+    14: { label: 'Votre routine'         ,        counter: '2/5', pct: 40,    back: '13' },
+    15: { label: 'Votre routine'         ,        counter: '3/5', pct: 60,    back: '14' },
+    16: { label: 'Votre routine'         ,        counter: '4/5', pct: 80,    back: '15' },
+    17: { label: 'Votre routine'         ,        counter: '5/5', pct: 100,   back: '16' }
   };
 
   var sharedHeader = document.getElementById('shared-header');
@@ -266,7 +266,7 @@
   function initFinalPage() {
     var seen = new WeakSet();
     function appendQueryToCheckoutLinks() {
-      document.querySelectorAll('#step-23 a[href^="https://pay.mycheckoutt.com/01a15951-7b5b-702a-aa8a-f95ba044b0d2?ref="]').forEach(function (a) {
+      document.querySelectorAll('#step-23 a.checkout-link').forEach(function (a) {
         if (seen.has(a)) return;
         seen.add(a);
         a.href = appendQuery(a.getAttribute('href'));
