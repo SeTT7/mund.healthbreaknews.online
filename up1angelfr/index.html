@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Le Voyage avec mon Ange — Une Étape de Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF7EE; --card: #FFFDF8;
+    --ink: #221B13; --ink-2: #4A3F33; --ink-3: #85765F;
+    --gold-2: #D9B464; --gold-3: #8A6418;
+    --line: rgba(176,132,51,0.38); --line-2: rgba(176,132,51,0.2);
+    --wine: #8E1F1F;
+    /* nomes antigos usados em estilos inline das páginas */
+    --gold: #B08433;
+    --gold-light: #8A6418;
+    --gold-warm: #D9B464;
+    --gold-dark: #8A6418;
+    --red: #C0392B;
+    --red-bright: #B42A2A;
+    --cream: #4A3F33;
+    --white: #221B13;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(ellipse 130% 40% at 50% -6%, rgba(236,204,132,0.55) 0%, rgba(236,204,132,0) 62%);
+    color: var(--ink);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply; pointer-events: none; z-index: 1; opacity: 0.6;
+  }
+  body::after {
+    content: ''; position: fixed; inset: 8px;
+    border: 1px solid var(--line);
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--line-2);
+    pointer-events: none; z-index: 3;
+  }
+  .gold, h1 .gold {
+    background: linear-gradient(180deg, #C99A3E 0%, #8A6418 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+
+  .urgency-bar {
+    background: linear-gradient(180deg, #9A2323 0%, #7E1919 100%);
+    text-align: center; padding: 12px 24px;
+    font-family: 'Cinzel', serif; font-size: clamp(12px, 2vw, 14px);
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #FBEFD5; position: relative; z-index: 10;
+    border-bottom: 1px solid #C99A3E;
+    animation: pulse-bar 2s ease-in-out infinite;
+  }
+  @keyframes pulse-bar { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(0.82); } }
+
+  .container {
+    position: relative; z-index: 2;
+    max-width: 760px; margin: 0 auto; padding: 50px 24px 60px;
+  }
+  .rays {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 800px; height: 280px;
+    pointer-events: none; opacity: 0.16; z-index: 1;
+  }
+  .eyebrow {
+    text-align: center;
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 5px;
+    color: var(--gold-3); text-transform: uppercase; margin-bottom: 18px;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.15s;
+  }
+  h1 {
+    text-align: center;
+    font-family: 'Cinzel', serif; font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 900; line-height: 1.2; color: var(--ink);
+    margin-bottom: 18px; letter-spacing: 0.5px;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+  h1 .red { color: var(--red-bright); }
+  .lead {
+    text-align: center;
+    font-size: clamp(15px, 2.2vw, 19px); color: var(--ink-2);
+    font-style: italic; max-width: 640px; margin: 0 auto 28px;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.45s;
+  }
+  h2 {
+    font-family: 'Cinzel', serif; font-size: clamp(20px, 3vw, 28px);
+    font-weight: 900; line-height: 1.25; color: var(--gold-3);
+    text-align: center; margin: 50px 0 18px; letter-spacing: 1px;
+  }
+  p {
+    font-size: clamp(15px, 1.9vw, 17px); line-height: 1.85;
+    color: var(--ink-2); margin-bottom: 18px;
+  }
+  p strong { color: var(--ink); font-weight: 600; }
+  p .highlight { color: var(--gold-3); font-style: italic; }
+  p .red-text { color: var(--red-bright); font-weight: 600; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .star-divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin: 30px auto 36px; max-width: 480px;
+  }
+  .star-divider::before, .star-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .star-divider span { color: var(--gold-3); font-size: 18px; }
+  .section { margin-bottom: 14px; }
+
+  /* caixas */
+  .warning-box, .reframe-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 26px 28px;
+    margin: 30px auto 36px;
+    max-width: 680px;
+    box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--line-2), 0 20px 40px -26px rgba(60,40,10,0.6);
+  }
+  .warning-box p { color: var(--ink-2); }
+  .warning-title, .reframe-eyebrow {
+    font-family: 'Cinzel', serif; font-size: clamp(14px, 2.1vw, 17px);
+    color: var(--red-bright); letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 14px; text-align: center;
+  }
+  .warning-step, .reframe-headline {
+    font-family: 'Cinzel', serif; font-size: clamp(20px, 3vw, 26px);
+    font-weight: 900; color: var(--gold-3); margin-bottom: 14px;
+    text-align: center; line-height: 1.3;
+  }
+  .warning-text, .reframe-text {
+    font-size: clamp(15px, 2vw, 17px); line-height: 1.75; color: var(--ink-2);
+    text-align: center;
+  }
+  .reframe-text strong { color: var(--ink); }
+  .warning-icons { font-family: 'Cinzel', serif; font-size: clamp(15px, 2.2vw, 18px); color: var(--wine); line-height: 2; }
+  .last-chance-box {
+    background: #FBF0EA;
+    border: 1px solid rgba(142,31,31,0.25);
+    border-left: 4px solid var(--wine);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin: 36px auto;
+    max-width: 680px;
+    text-align: center;
+  }
+  .last-chance-box p { margin-bottom: 8px; color: var(--ink-2); }
+  .last-chance-box p:last-child { margin-bottom: 0; }
+  .last-chance-title {
+    font-family: 'Cinzel', serif; font-size: clamp(14px, 2vw, 16px);
+    color: var(--wine); letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 10px;
+  }
+
+  .feature-list {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 22px auto 30px;
+    max-width: 680px;
+    list-style: none;
+    box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--line-2), 0 18px 36px -24px rgba(60,40,10,0.55);
+  }
+  .feature-list li {
+    padding: 9px 0; font-size: clamp(15px, 2vw, 17px);
+    line-height: 1.6; color: var(--ink-2);
+    border-bottom: 1px dashed var(--line-2);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-list li strong { color: var(--ink); font-weight: 600; }
+  .feature-list li .icon { flex-shrink: 0; color: var(--gold-3); font-weight: 700; font-size: 18px; line-height: 1.5; }
+
+  /* preço */
+  .price-box {
+    margin: 50px auto 30px;
+    max-width: 620px;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 36px 26px 30px;
+    text-align: center;
+    box-shadow: 0 0 0 5px var(--card), 0 0 0 6px var(--line), 0 30px 60px -30px rgba(60,40,10,0.65);
+    position: relative;
+  }
+  .price-eyebrow {
+    font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 5px;
+    color: var(--red-bright); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .price-title {
+    font-family: 'Cinzel', serif; font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 900; color: var(--ink); letter-spacing: 2px;
+    margin-bottom: 22px; line-height: 1.2;
+  }
+  .old-price { font-size: 16px; color: var(--ink-3); font-style: italic; margin-bottom: 4px; }
+  .old-price span { text-decoration: line-through; color: var(--red); }
+  .price-comparison { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 10px 0 6px; flex-wrap: wrap; }
+  .price-strike { font-family: 'Cinzel', serif; font-size: clamp(28px, 4vw, 40px); color: var(--red); text-decoration: line-through; font-weight: 700; opacity: 0.75; }
+  .price-arrow { font-size: 28px; color: var(--gold); }
+  .price-savings {
+    display: inline-block;
+    background: linear-gradient(135deg, #B42A2A 0%, #7E1919 100%);
+    color: #FBEFD5; font-family: 'Cinzel', serif;
+    font-size: 12px; letter-spacing: 2px; font-weight: 700;
+    padding: 6px 14px; border-radius: 20px; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .new-price {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(56px, 9vw, 86px); font-weight: 900;
+    line-height: 1; letter-spacing: -1px; margin: 6px 0;
+    background: linear-gradient(180deg, #C99A3E 0%, #8A6418 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .new-price .currency { font-size: 0.55em; vertical-align: top; margin-right: 4px; }
+  .price-tag {
+    font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px;
+    color: var(--gold-3); margin-bottom: 24px; text-transform: uppercase;
+  }
+  .price-cta-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 20px; }
+
+  /* botões próprios */
+  .mp-custom-buttons { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 8px; width: 100%; }
+  .mp-btn-yes {
+    display: block; width: 100%; max-width: 560px;
+    background: linear-gradient(135deg, #2BAC22 0%, #1F7D18 100%);
+    color: #fff; font-family: 'Cinzel', serif;
+    font-size: clamp(15px, 2.3vw, 19px); font-weight: 900;
+    padding: 20px 24px; border-radius: 8px;
+    letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; line-height: 1.35;
+    border: 2px solid #37D12C; cursor: pointer;
+    box-shadow: 0 12px 26px -10px rgba(31,125,24,0.65);
+    position: relative; overflow: hidden; text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mp-btn-yes::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: mpBtnShimmer 3s infinite 1.5s; pointer-events: none;
+  }
+  .mp-btn-yes:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(31,125,24,0.8); }
+  .mp-btn-yes.busy, .mp-btn-yes:disabled { opacity: 0.7; pointer-events: none; }
+  .mp-btn-yes-sub {
+    display: block; font-family: 'Lora', serif; font-size: 12px;
+    font-weight: 400; font-style: italic; margin-top: 5px;
+    opacity: 0.92; letter-spacing: 0; text-transform: none;
+  }
+  @keyframes mpBtnShimmer { 0% { left: -100%; } 60% { left: 200%; } 100% { left: 200%; } }
+  .mp-btn-no {
+    display: inline-block;
+    background: transparent; color: var(--ink-3);
+    font-family: 'Lora', serif; font-size: 13px;
+    font-style: italic; text-decoration: underline; text-underline-offset: 3px;
+    padding: 10px 16px; border: none; cursor: pointer; margin-top: 6px;
+  }
+  .mp-btn-no:hover { color: var(--ink); }
+
+  /* botão antigo da Mundpay (só nas páginas que ainda usam): fora da tela, mas clicável por script */
+  [data-mndpay-render] { position: absolute !important; left: -9999px !important; top: 0 !important; width: 560px !important; }
+
+  @media (max-width: 600px) {
+    .container { padding: 36px 18px 40px; }
+    h2 { margin: 36px 0 14px; }
+    .feature-list { padding: 20px 20px; }
+    .warning-box, .reframe-box { padding: 22px 18px; }
+    .last-chance-box { padding: 18px 18px; }
+    .price-box { padding: 30px 16px 24px; }
+    .price-comparison { gap: 12px; }
+  }
+</style>
+<!--CHECKOUT-->
+<script src="https://upsell.mundpay.com/link.js" defer></script>
+<script>
+var PLAN_URL = {
+  yes: 'https://checkout.mundpay.com/upsell-payment?l=01a2a75d-4328-7094-a7b9-3e2e48005e09',
+  no:  'https://checkout.mundpay.com/upsell-payment?l=01a2a75d-4328-7094-a7b9-3e2e48005e09&action=decline'
+};
+</script>
+<!--/CHECKOUT-->
+</head>
+<body>
+
+<div class="urgency-bar">
+  ✦ &nbsp; VOTRE COMMANDE N'EST PAS TERMINÉE — NE FERMEZ PAS CETTE PAGE &nbsp; ✦
+</div>
+
+<div class="container">
+  <svg class="rays" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(400,0)">
+      <line x1="0" y1="0" x2="-400" y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-260" y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-130" y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0"    y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="130"  y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="260"  y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="400"  y2="280" stroke="#C9A84C" stroke-width="1"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow">✦ Les Cieux Vous Ont Entendu ✦</p>
+  <h1>🎉 Félicitations d'avoir pris la décision la plus importante <span class="gold">pour changer votre vie.</span></h1>
+  <p class="lead">C'est le moment précis où tout commence à basculer en votre faveur.</p>
+
+  <div class="star-divider"><span>★</span></div>
+
+  <div class="warning-box">
+    <p class="warning-title">⚠ Votre commande n'est pas encore terminée — ne quittez pas cette page.</p>
+    <p class="warning-step">Plus Qu'une Étape...</p>
+    <p class="warning-text">Vous êtes à quelques secondes de découvrir le <strong style="color:var(--white);">rituel caché</strong> utilisé par des millionnaires du monde entier.</p>
+  </div>
+
+  <h2>✦ Ils l'Ont Toujours Su, Mais Ne Voulaient Pas Que Vous le Découvriez</h2>
+  <p>
+    Les <strong>7 Lois Hermétiques</strong> ne fonctionnent pas comme on vous l'a appris, et c'est pour cela que vous n'êtes jamais devenu riche.
+  </p>
+  <p>
+    <strong>Obama, Beyoncé, Musk, Joe Dispenza, même le Pape</strong> — tous ont déverrouillé la version cachée de ces lois. Et c'est pour cela que la richesse, la célébrité et le pouvoir affluent vers eux sans effort.
+  </p>
+  <p>
+    Maintenant, c'est <span class="highlight">votre tour</span>. Si vous êtes arrivé jusqu'ici, ce n'est pas un hasard. Votre ange vous guide vers quelque chose d'encore plus grand.
+  </p>
+
+  <h2>Le Code Sacré de Padre Pio</h2>
+  <p>
+    Il existe un <strong>code sacré</strong>, caché pendant des siècles, invisible même pour les plus fidèles. <strong>Padre Pio</strong> l'a un jour révélé pour aider l'humanité. Mais il s'est perdu avec le temps...
+  </p>
+  <p>
+    Jusqu'à ce que des noms comme <strong>Spielberg</strong> et <strong>Will Smith</strong> le retrouvent et le gardent au sein d'un cercle secret de l'élite mondiale.
+  </p>
+  <p>
+    Le code complet interdit n'a jamais pu être partagé publiquement — pas même lors de la première étape. Mais comme vous êtes encore là, vous avez prouvé que <span class="highlight">vous n'êtes pas comme les autres</span>. Vous êtes prêt, et vous en êtes digne.
+  </p>
+  <p>
+    Et c'est uniquement aux personnes comme vous que nous révélons la suite. Car seuls les plus proches de la lumière y ont eu accès.
+  </p>
+
+  <div class="star-divider"><span>★</span></div>
+
+  <h2>🔥 Faites Plier la Réalité en Votre Faveur</h2>
+  <p>
+    Vous avez pris la bonne décision. <strong>Le Voyage avec mon Ange</strong>, que vous venez de recevoir, va déjà libérer la prospérité pour vous dans les prochains jours.
+  </p>
+  <p>
+    Mais combiné à cette <strong>mise à niveau interdite</strong>, les effets commencent en moins de <span class="highlight">24 heures</span> et vont beaucoup plus loin.
+  </p>
+  <p>
+    Vous n'allez pas seulement <em>attirer</em> la richesse — <strong>vous allez faire plier la réalité en votre faveur.</strong>
+  </p>
+  <p>
+    Ne gâchez pas cette occasion. Elle n'est disponible que maintenant, et si vous quittez cette page, vous n'en aurez pas d'autre.
+  </p>
+
+  <h2>💎 Ce Que Vous Allez Débloquer</h2>
+  <ul class="feature-list">
+    <li><span class="icon">✦</span><span>Comment activer les <strong>7 lois cachées</strong> pour que l'argent vienne à vous</span></li>
+    <li><span class="icon">✦</span><span>Le code exact que les célébrités de l'élite utilisent pour <strong>faire plier la réalité</strong> en leur faveur</span></li>
+    <li><span class="icon">✦</span><span>Un rituel de <strong>7 jours</strong> pour débloquer des rentrées d'argent inattendues</span></li>
+    <li><span class="icon">✦</span><span>La <strong>différence brutale</strong> entre le Kybalion que vous connaissez et celui qu'utilise l'élite</span></li>
+    <li><span class="icon">✦</span><span>Si simple qu'il vous suffit de <strong>5 minutes avant de dormir</strong> — et en 24 heures, vous commencerez à voir les signes</span></li>
+  </ul>
+
+  <h2>⚠ On Vous a Mal Enseigné, et Vous l'Avez Cru</h2>
+  <p>
+    Vous avez répété des affirmations, visualisé, médité — mais l'argent <em>n'est jamais venu</em>.
+  </p>
+  <p>
+    <strong>Ce n'est pas votre faute. C'est la leur.</strong> On vous a caché la vérité.
+  </p>
+  <p>
+    Mais <strong>Barack Obama</strong> le savait. <strong>Beyoncé</strong> aussi. Et <strong>Joe Dispenza</strong>&nbsp;? C'est le scientifique choisi par l'élite pour expliquer comment plier le champ quantique avec ces lois cachées.
+  </p>
+  <p>
+    Ils n'en parlent pas publiquement — mais ils l'utilisent en silence.
+  </p>
+
+  <h2>📜 La Version Interdite du Kybalion</h2>
+  <p>
+    Ce à quoi vous êtes sur le point d'accéder, c'est la <strong>version interdite du Kybalion</strong>. Pas celle des librairies ni des vidéos YouTube.
+  </p>
+  <p>
+    C'est le <span class="highlight">vrai</span> code — celui qui active véritablement les lois du monde invisible.
+  </p>
+  <p>
+    Des milliers de personnes racontent déjà de l'argent apparu de nulle part, des personnes fortunées surgies de nulle part, des opportunités qui semblent <em>orchestrées par quelque chose d'invisible</em>.
+  </p>
+
+  <h2>🌅 Imaginez Vous Réveiller Ainsi</h2>
+  <p>
+    Imaginez&nbsp;: vous réveiller avec des <strong>virements inattendus sur PayPal</strong>, des gens qui vous ignoraient vous courir après avec des propositions, et vous — <span class="highlight">tenant la clé</span> — en train de plier votre propre réalité.
+  </p>
+  <p>
+    La première partie était l'éveil. Maintenant, votre ange vous remet la <strong>clé sacrée</strong> que les saints ont protégée.
+  </p>
+  <p>
+    <strong>Les 7 Lois Hermétiques Qui Transforment la Prière en Manifestation Visible et Irrésistible.</strong>
+  </p>
+  <p>
+    Ce n'est pas une coïncidence. C'est ici que les miracles deviennent réalité. Il vous suffit de <strong>5 minutes avant de dormir</strong>, et en 24 heures, vous commencerez à voir les signes.
+  </p>
+
+  <div class="warning-box" style="border-left-color: var(--gold);">
+    <p class="warning-title" style="color: var(--gold-light);">⚠ Une Occasion Unique</p>
+    <p class="warning-text">
+      Une fois vu, cela <strong style="color: var(--white);">ne peut plus être oublié</strong>. Fermez cet onglet, et cela disparaîtra pour toujours.<br>
+      <strong style="color: var(--red-bright);">Pas de bouton retour. Pas de seconde chance.</strong>
+    </p>
+  </div>
+
+  <div class="price-box">
+    <p class="price-eyebrow">🔥 Aujourd'hui Seulement — Page Secrète Ouverte</p>
+    <p class="price-title">Les 7 Lois Interdites du Kybalion</p>
+    <p class="old-price">Normalement&nbsp;: <span>67,00&nbsp;€</span></p>
+    <div class="new-price"><span>27</span><span>,00</span><span class="currency" style="margin:0 0 0 6px;">€</span></div>
+
+    <p class="price-tag">Paiement unique · Accès immédiat</p>
+
+
+    <div class="price-cta-wrap">
+            <div class="mp-custom-buttons">
+        <a class="mp-btn-yes" id="mpYes" href="#">
+          ✦ OUI — MON ANGE M'A GUIDÉ JUSQU'ICI, JE VEUX LE RECEVOIR ✦
+          <span class="mp-btn-yes-sub">Paiement sécurisé · Accès immédiat · Garantie totale</span>
+        </a>
+        <a class="mp-btn-no" id="mpNo" href="#">
+          Non, j'ignore l'appel de mon ange
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+  // Botões próprios. Com PLAN_URL.yes/no: links de 1 clique da Mundpay (link.js).
+  // Com PLAN_URL.hash: botão antigo da Mundpay escondido, acionado por script.
+  (function() {
+    var C = window.PLAN_URL || {};
+    var btnYes = document.getElementById('mpYes');
+    var btnNo  = document.getElementById('mpNo');
+
+    if (C.yes) {
+      btnYes.href = C.yes;
+      btnNo.href = C.no || '#';
+      btnYes.addEventListener('click', function() {
+        setTimeout(function() { btnYes.classList.add('busy'); }, 0);
+      });
+      return;
+    }
+
+    if (!C.hash) return;
+    var HASH = C.hash;
+    var holder = document.createElement('div');
+    holder.setAttribute('data-mndpay-render', HASH);
+    document.querySelector('.price-cta-wrap').appendChild(holder);
+
+    function triggerMundpay(action) {
+      var tries = 0;
+      function attempt() {
+        var iframe = document.querySelector('[data-mndpay-iframe="' + HASH + '"]');
+        if (iframe) {
+          try {
+            var innerBtn = iframe.contentDocument && iframe.contentDocument.querySelector('[data-action="' + action + '"]');
+            if (innerBtn) { innerBtn.click(); return; }
+          } catch (e) { /* cross-origin */ }
+          window.postMessage({ type: 'mndpay_upsell_action', action: action, hash: HASH, _ts: Date.now() }, '*');
+          return;
+        }
+        if (tries++ < 30) setTimeout(attempt, 100);
+      }
+      attempt();
+    }
+
+    btnYes.addEventListener('click', function(e) {
+      e.preventDefault();
+      btnYes.classList.add('busy');
+      btnYes.innerHTML = '<span class="mp-btn-yes-sub" style="font-size:14px;">Traitement...</span>';
+      triggerMundpay('accept');
+    });
+    btnNo.addEventListener('click', function(e) {
+      e.preventDefault();
+      btnNo.style.opacity = '0.5';
+      btnNo.textContent = 'Redirection...';
+      triggerMundpay('decline');
+    });
+  })();
+</script>
+</body>
+</html>

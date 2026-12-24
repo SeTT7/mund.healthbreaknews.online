@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Le Rituel Matinal du Millionnaire — Un Pas de Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF7EE; --card: #FFFDF8;
+    --ink: #221B13; --ink-2: #4A3F33; --ink-3: #85765F;
+    --gold-2: #D9B464; --gold-3: #8A6418;
+    --line: rgba(176,132,51,0.38); --line-2: rgba(176,132,51,0.2);
+    --wine: #8E1F1F;
+    /* nomes antigos usados em estilos inline das páginas */
+    --gold: #B08433;
+    --gold-light: #8A6418;
+    --gold-warm: #D9B464;
+    --gold-dark: #8A6418;
+    --red: #C0392B;
+    --red-bright: #B42A2A;
+    --cream: #4A3F33;
+    --white: #221B13;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(ellipse 130% 40% at 50% -6%, rgba(236,204,132,0.55) 0%, rgba(236,204,132,0) 62%);
+    color: var(--ink);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply; pointer-events: none; z-index: 1; opacity: 0.6;
+  }
+  body::after {
+    content: ''; position: fixed; inset: 8px;
+    border: 1px solid var(--line);
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--line-2);
+    pointer-events: none; z-index: 3;
+  }
+  .gold, h1 .gold {
+    background: linear-gradient(180deg, #C99A3E 0%, #8A6418 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+
+  .urgency-bar {
+    background: linear-gradient(180deg, #9A2323 0%, #7E1919 100%);
+    text-align: center; padding: 12px 24px;
+    font-family: 'Cinzel', serif; font-size: clamp(12px, 2vw, 14px);
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #FBEFD5; position: relative; z-index: 10;
+    border-bottom: 1px solid #C99A3E;
+    animation: pulse-bar 2s ease-in-out infinite;
+  }
+  @keyframes pulse-bar { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(0.82); } }
+
+  .container {
+    position: relative; z-index: 2;
+    max-width: 760px; margin: 0 auto; padding: 50px 24px 60px;
+  }
+  .rays {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 800px; height: 280px;
+    pointer-events: none; opacity: 0.16; z-index: 1;
+  }
+  .eyebrow {
+    text-align: center;
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 5px;
+    color: var(--gold-3); text-transform: uppercase; margin-bottom: 18px;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.15s;
+  }
+  h1 {
+    text-align: center;
+    font-family: 'Cinzel', serif; font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 900; line-height: 1.2; color: var(--ink);
+    margin-bottom: 18px; letter-spacing: 0.5px;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+  h1 .red { color: var(--red-bright); }
+  .lead {
+    text-align: center;
+    font-size: clamp(15px, 2.2vw, 19px); color: var(--ink-2);
+    font-style: italic; max-width: 640px; margin: 0 auto 28px;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.45s;
+  }
+  h2 {
+    font-family: 'Cinzel', serif; font-size: clamp(20px, 3vw, 28px);
+    font-weight: 900; line-height: 1.25; color: var(--gold-3);
+    text-align: center; margin: 50px 0 18px; letter-spacing: 1px;
+  }
+  p {
+    font-size: clamp(15px, 1.9vw, 17px); line-height: 1.85;
+    color: var(--ink-2); margin-bottom: 18px;
+  }
+  p strong { color: var(--ink); font-weight: 600; }
+  p .highlight { color: var(--gold-3); font-style: italic; }
+  p .red-text { color: var(--red-bright); font-weight: 600; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .star-divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin: 30px auto 36px; max-width: 480px;
+  }
+  .star-divider::before, .star-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .star-divider span { color: var(--gold-3); font-size: 18px; }
+  .section { margin-bottom: 14px; }
+
+  /* caixas */
+  .warning-box, .reframe-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 26px 28px;
+    margin: 30px auto 36px;
+    max-width: 680px;
+    box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--line-2), 0 20px 40px -26px rgba(60,40,10,0.6);
+  }
+  .warning-box p { color: var(--ink-2); }
+  .warning-title, .reframe-eyebrow {
+    font-family: 'Cinzel', serif; font-size: clamp(14px, 2.1vw, 17px);
+    color: var(--red-bright); letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 14px; text-align: center;
+  }
+  .warning-step, .reframe-headline {
+    font-family: 'Cinzel', serif; font-size: clamp(20px, 3vw, 26px);
+    font-weight: 900; color: var(--gold-3); margin-bottom: 14px;
+    text-align: center; line-height: 1.3;
+  }
+  .warning-text, .reframe-text {
+    font-size: clamp(15px, 2vw, 17px); line-height: 1.75; color: var(--ink-2);
+    text-align: center;
+  }
+  .reframe-text strong { color: var(--ink); }
+  .warning-icons { font-family: 'Cinzel', serif; font-size: clamp(15px, 2.2vw, 18px); color: var(--wine); line-height: 2; }
+  .last-chance-box {
+    background: #FBF0EA;
+    border: 1px solid rgba(142,31,31,0.25);
+    border-left: 4px solid var(--wine);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin: 36px auto;
+    max-width: 680px;
+    text-align: center;
+  }
+  .last-chance-box p { margin-bottom: 8px; color: var(--ink-2); }
+  .last-chance-box p:last-child { margin-bottom: 0; }
+  .last-chance-title {
+    font-family: 'Cinzel', serif; font-size: clamp(14px, 2vw, 16px);
+    color: var(--wine); letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 10px;
+  }
+
+  .feature-list {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 22px auto 30px;
+    max-width: 680px;
+    list-style: none;
+    box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--line-2), 0 18px 36px -24px rgba(60,40,10,0.55);
+  }
+  .feature-list li {
+    padding: 9px 0; font-size: clamp(15px, 2vw, 17px);
+    line-height: 1.6; color: var(--ink-2);
+    border-bottom: 1px dashed var(--line-2);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-list li strong { color: var(--ink); font-weight: 600; }
+  .feature-list li .icon { flex-shrink: 0; color: var(--gold-3); font-weight: 700; font-size: 18px; line-height: 1.5; }
+
+  /* preço */
+  .price-box {
+    margin: 50px auto 30px;
+    max-width: 620px;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 36px 26px 30px;
+    text-align: center;
+    box-shadow: 0 0 0 5px var(--card), 0 0 0 6px var(--line), 0 30px 60px -30px rgba(60,40,10,0.65);
+    position: relative;
+  }
+  .price-eyebrow {
+    font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 5px;
+    color: var(--red-bright); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .price-title {
+    font-family: 'Cinzel', serif; font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 900; color: var(--ink); letter-spacing: 2px;
+    margin-bottom: 22px; line-height: 1.2;
+  }
+  .old-price { font-size: 16px; color: var(--ink-3); font-style: italic; margin-bottom: 4px; }
+  .old-price span { text-decoration: line-through; color: var(--red); }
+  .price-comparison { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 10px 0 6px; flex-wrap: wrap; }
+  .price-strike { font-family: 'Cinzel', serif; font-size: clamp(28px, 4vw, 40px); color: var(--red); text-decoration: line-through; font-weight: 700; opacity: 0.75; }
+  .price-arrow { font-size: 28px; color: var(--gold); }
+  .price-savings {
+    display: inline-block;
+    background: linear-gradient(135deg, #B42A2A 0%, #7E1919 100%);
+    color: #FBEFD5; font-family: 'Cinzel', serif;
+    font-size: 12px; letter-spacing: 2px; font-weight: 700;
+    padding: 6px 14px; border-radius: 20px; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .new-price {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(56px, 9vw, 86px); font-weight: 900;
+    line-height: 1; letter-spacing: -1px; margin: 6px 0;
+    background: linear-gradient(180deg, #C99A3E 0%, #8A6418 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .new-price .currency { font-size: 0.55em; vertical-align: top; margin-right: 4px; }
+  .price-tag {
+    font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px;
+    color: var(--gold-3); margin-bottom: 24px; text-transform: uppercase;
+  }
+  .price-cta-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 20px; }
+
+  /* botões próprios */
+  .mp-custom-buttons { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 8px; width: 100%; }
+  .mp-btn-yes {
+    display: block; width: 100%; max-width: 560px;
+    background: linear-gradient(135deg, #2BAC22 0%, #1F7D18 100%);
+    color: #fff; font-family: 'Cinzel', serif;
+    font-size: clamp(15px, 2.3vw, 19px); font-weight: 900;
+    padding: 20px 24px; border-radius: 8px;
+    letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; line-height: 1.35;
+    border: 2px solid #37D12C; cursor: pointer;
+    box-shadow: 0 12px 26px -10px rgba(31,125,24,0.65);
+    position: relative; overflow: hidden; text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mp-btn-yes::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: mpBtnShimmer 3s infinite 1.5s; pointer-events: none;
+  }
+  .mp-btn-yes:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(31,125,24,0.8); }
+  .mp-btn-yes.busy, .mp-btn-yes:disabled { opacity: 0.7; pointer-events: none; }
+  .mp-btn-yes-sub {
+    display: block; font-family: 'Lora', serif; font-size: 12px;
+    font-weight: 400; font-style: italic; margin-top: 5px;
+    opacity: 0.92; letter-spacing: 0; text-transform: none;
+  }
+  @keyframes mpBtnShimmer { 0% { left: -100%; } 60% { left: 200%; } 100% { left: 200%; } }
+  .mp-btn-no {
+    display: inline-block;
+    background: transparent; color: var(--ink-3);
+    font-family: 'Lora', serif; font-size: 13px;
+    font-style: italic; text-decoration: underline; text-underline-offset: 3px;
+    padding: 10px 16px; border: none; cursor: pointer; margin-top: 6px;
+  }
+  .mp-btn-no:hover { color: var(--ink); }
+
+  /* botão antigo da Mundpay (só nas páginas que ainda usam): fora da tela, mas clicável por script */
+  [data-mndpay-render] { position: absolute !important; left: -9999px !important; top: 0 !important; width: 560px !important; }
+
+  @media (max-width: 600px) {
+    .container { padding: 36px 18px 40px; }
+    h2 { margin: 36px 0 14px; }
+    .feature-list { padding: 20px 20px; }
+    .warning-box, .reframe-box { padding: 22px 18px; }
+    .last-chance-box { padding: 18px 18px; }
+    .price-box { padding: 30px 16px 24px; }
+    .price-comparison { gap: 12px; }
+  }
+</style>
+<!--CHECKOUT-->
+<script src="https://upsell.mundpay.com/link.js" defer></script>
+<script>
+var PLAN_URL = {
+  yes: 'https://checkout.mundpay.com/upsell-payment?l=01a2a75e-f0be-7396-b729-57365fffae59',
+  no:  'https://checkout.mundpay.com/upsell-payment?l=01a2a75e-f0be-7396-b729-57365fffae59&action=decline'
+};
+</script>
+<!--/CHECKOUT-->
+</head>
+<body>
+
+<div class="urgency-bar">
+  ✦ &nbsp; OFFRE UNIQUE — DÉBLOQUEZ LE RITUEL MATINAL DU MILLIONNAIRE &nbsp; ✦
+</div>
+
+<div class="container">
+  <svg class="rays" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(400,0)">
+      <line x1="0" y1="0" x2="-400" y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-260" y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-130" y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0"    y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="130"  y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="260"  y2="280" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="400"  y2="280" stroke="#C9A84C" stroke-width="1"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow">✦ Vous Faites Déjà Partie des Rares Élus ✦</p>
+  <h1>🎉 Vous avez déjà prouvé que <span class="gold">vous n'êtes pas comme les autres.</span></h1>
+  <p class="lead">
+    Félicitations pour ce pas en avant si puissant. Vous avez entendu l'appel de votre ange et vous avez dit <em>«&nbsp;oui&nbsp;»</em> à votre prochain niveau.
+  </p>
+
+  <div class="star-divider"><span>★</span></div>
+
+  <p>
+    🌄 On vous remet maintenant l'outil pour commencer chaque journée en <strong>parfait alignement</strong> — là où votre première heure devient la rampe de lancement de votre <span class="highlight">richesse, de votre énergie et de votre clarté.</span>
+  </p>
+
+  <h2>✨ Gagnez de l'Argent Pendant Qu'ils Dorment</h2>
+  <p>
+    Voici le rituel matinal exact utilisé par des figures légendaires comme <strong>Michael Jordan</strong>, <strong>Lewis Hamilton</strong> et <strong>Michael Phelps</strong> pour dominer leur discipline.
+  </p>
+
+  <h2>Le Rituel Matinal du Millionnaire</h2>
+  <p>
+    Avez-vous déjà imaginé gagner de l'argent <em>pendant votre sommeil&nbsp;?</em> Vous réveiller avec précision, clarté et un contrôle total de votre journée&nbsp;?
+  </p>
+  <p>
+    Ce rituel reprogramme votre réalité pour la richesse et aligne tout votre être sur un <strong>élan irrésistible.</strong>
+  </p>
+
+  <h2>Vous Avez Déjà Franchi la Porte — Maintenant, Passez de l'Autre Côté</h2>
+  <p>
+    ✋ Vous avez déjà pris une décision que la plupart ne prendront jamais. Mais sans cette prochaine étape, vos matinées peuvent encore <em>tout saboter.</em>
+  </p>
+  <p>
+    Faire défiler votre téléphone sans but... réagir au lieu de diriger... perdre votre heure la plus précieuse.
+  </p>
+  <p>
+    <strong>Si vous ne maîtrisez pas votre matinée — c'est le monde qui dictera vos résultats.</strong>
+  </p>
+
+  <h2>🌅 Les Millionnaires Ne Se Réveillent Pas… Ils Décollent</h2>
+  <p>Ce rituel a été conçu pour&nbsp;:</p>
+  <ul class="feature-list">
+    <li><span class="icon">✓</span><span>Vous sortir du brouillard mental</span></li>
+    <li><span class="icon">✓</span><span>Activer votre concentration avant les distractions</span></li>
+    <li><span class="icon">✓</span><span>Mettre votre cerveau en mode action</span></li>
+    <li><span class="icon">✓</span><span>Activer une énergie de haute performance avant 8&nbsp;h</span></li>
+  </ul>
+
+  <h2>🧠 Pourquoi Ce N'est Pas Une Routine de Plus</h2>
+  <p>
+    C'est une <strong>séquence structurée</strong> qui élève votre état en quelques minutes — ni une liste de conseils, ni un simple journal. C'est un <em>protocole</em>.
+  </p>
+
+  <h2>💎 Ce Que Contient le Rituel</h2>
+  <ul class="feature-list">
+    <li><span class="icon">✦</span><span>Séquence de démarrage anti-procrastination</span></li>
+    <li><span class="icon">✦</span><span>Rituels de concentration à haute fréquence</span></li>
+    <li><span class="icon">✦</span><span>Journal de la prospérité</span></li>
+    <li><span class="icon">✦</span><span>Protocole de remise à zéro de la mi-journée</span></li>
+    <li><span class="icon">✦</span><span>Programmation mentale du soir</span></li>
+  </ul>
+
+  <h2>🚀 La Nouvelle Norme du Matin</h2>
+  <p>
+    Imaginez vous réveiller <strong>concentré, affûté, et déjà en avance sur 99&nbsp;% des gens.</strong>
+  </p>
+  <p>
+    Sans distractions. Sans confusion. <em>Juste de l'action.</em>
+  </p>
+  <p>
+    À 8&nbsp;h, vous fonctionnez déjà à un niveau que la plupart n'atteignent jamais.
+  </p>
+
+
+  <div class="price-box">
+    <p class="price-eyebrow">🔥 Aujourd'hui Seulement</p>
+    <p class="price-title">Le Rituel Matinal du Millionnaire</p>
+    <p class="old-price">Normalement&nbsp;: <span>27,00&nbsp;€</span></p>
+    <div class="new-price"><span>14</span><span>,99</span><span class="currency" style="margin:0 0 0 6px;">€</span></div>
+
+    <p class="price-tag">Offre unique et exclusive · Disponible nulle part ailleurs</p>
+
+
+    <div class="price-cta-wrap">
+            <div class="mp-custom-buttons">
+        <a class="mp-btn-yes" id="mpYes" href="#">
+          ✦ OUI — JE MÉRITE DE ME RÉVEILLER COMME UN ROI ✦
+          <span class="mp-btn-yes-sub">Paiement unique · Accès à vie · Garantie totale</span>
+        </a>
+        <a class="mp-btn-no" id="mpNo" href="#">
+          Non, je sais que mes matinées resteront les mêmes
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+  // Botões próprios. Com PLAN_URL.yes/no: links de 1 clique da Mundpay (link.js).
+  // Com PLAN_URL.hash: botão antigo da Mundpay escondido, acionado por script.
+  (function() {
+    var C = window.PLAN_URL || {};
+    var btnYes = document.getElementById('mpYes');
+    var btnNo  = document.getElementById('mpNo');
+
+    if (C.yes) {
+      btnYes.href = C.yes;
+      btnNo.href = C.no || '#';
+      btnYes.addEventListener('click', function() {
+        setTimeout(function() { btnYes.classList.add('busy'); }, 0);
+      });
+      return;
+    }
+
+    if (!C.hash) return;
+    var HASH = C.hash;
+    var holder = document.createElement('div');
+    holder.setAttribute('data-mndpay-render', HASH);
+    document.querySelector('.price-cta-wrap').appendChild(holder);
+
+    function triggerMundpay(action) {
+      var tries = 0;
+      function attempt() {
+        var iframe = document.querySelector('[data-mndpay-iframe="' + HASH + '"]');
+        if (iframe) {
+          try {
+            var innerBtn = iframe.contentDocument && iframe.contentDocument.querySelector('[data-action="' + action + '"]');
+            if (innerBtn) { innerBtn.click(); return; }
+          } catch (e) { /* cross-origin */ }
+          window.postMessage({ type: 'mndpay_upsell_action', action: action, hash: HASH, _ts: Date.now() }, '*');
+          return;
+        }
+        if (tries++ < 30) setTimeout(attempt, 100);
+      }
+      attempt();
+    }
+
+    btnYes.addEventListener('click', function(e) {
+      e.preventDefault();
+      btnYes.classList.add('busy');
+      btnYes.innerHTML = '<span class="mp-btn-yes-sub" style="font-size:14px;">Traitement...</span>';
+      triggerMundpay('accept');
+    });
+    btnNo.addEventListener('click', function(e) {
+      e.preventDefault();
+      btnNo.style.opacity = '0.5';
+      btnNo.textContent = 'Redirection...';
+      triggerMundpay('decline');
+    });
+  })();
+</script>
+</body>
+</html>
